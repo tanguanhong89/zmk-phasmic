@@ -41,16 +41,20 @@ build_local:
 	    find boards config -type f \( -name 'Kconfig*' -o -name '*.conf' \) \
 	        -exec shasum -a 256 {} + | LC_ALL=C sort; \
 	) > .current-build-inputs; \
-	if [ ! -f left/CMakeCache.txt ] || ! cmp -s .current-build-inputs .build-inputs; then \
-	    west build -p always -s zmk/app -d left -b nice_nano -- \
-	        -DSHIELD=phasmic_left -DZMK_CONFIG="$$PWD/config" \
-	        -DZMK_EXTRA_MODULES="$(CURDIR)" \
-	        -DZephyr_DIR="$$PWD/zephyr/share/zephyr-package/cmake" \
-	        -DUSER_CACHE_DIR="$$PWD/cache"; \
-	    cp .current-build-inputs .build-inputs; \
-	else \
-	    west build -d left; \
-	fi; \
-	mkdir -p "$(CURDIR)/firmwares/local"; \
-	cp left/zephyr/zmk.uf2 "$(CURDIR)/firmwares/local/phasmic_left-nice_nano-zmk.uf2"; \
-	printf 'Firmware: %s\n' "$(CURDIR)/firmwares/local/phasmic_left-nice_nano-zmk.uf2"
+	mkdir -p "$(CURDIR)/firmwares/local/mk_iii"; \
+	for shield in phasmic_left phasmic_right settings_reset; do \
+	    dir=$${shield#phasmic_}; \
+	    if [ ! -f "$$dir/CMakeCache.txt" ] || ! cmp -s .current-build-inputs .build-inputs; then \
+	        west build -p always -s zmk/app -d "$$dir" -b nice_nano -- \
+	            -DSHIELD="$$shield" -DZMK_CONFIG="$$PWD/config" \
+	            -DZMK_EXTRA_MODULES="$(CURDIR)" \
+	            -DZephyr_DIR="$$PWD/zephyr/share/zephyr-package/cmake" \
+	            -DUSER_CACHE_DIR="$$PWD/cache"; \
+	    else \
+	        west build -d "$$dir"; \
+	    fi; \
+	    output="$(CURDIR)/firmwares/local/mk_iii/$$shield-nice_nano-zmk.uf2"; \
+	    cp "$$dir/zephyr/zmk.uf2" "$$output"; \
+	    printf 'Firmware: %s\n' "$$output"; \
+	done; \
+	cp .current-build-inputs .build-inputs
