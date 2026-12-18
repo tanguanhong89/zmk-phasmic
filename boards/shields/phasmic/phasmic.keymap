@@ -95,6 +95,13 @@
                 = <&macro_tap &kp BSLH>,<&macro_tap &kp I &kp M &kp P &kp L &kp I &kp E &kp S &kp SPACE>;
         };
 
+        macro_maths_bigskip: macro_maths_bigskip {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings
+                = <&macro_tap &kp FSLH &kp B &kp I &kp G &kp S &kp K &kp I &kp P>;
+        };
+
         macro_vscode_build: macro_vscode_build {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -393,9 +400,9 @@
     maths {
         display-name = "MATHS";
         bindings = <
-            &none   &macro_mathbb       &macro_mathbrc  &macro_maths    &macro_maths_frac   &macro_maths_under  &none  &none                &none                 &none                  &none  &none
-            &none   &none               &macro_mathbb   &kp PLUS        &kp STAR            &macro_maths_pow    &none  &none                &macro_maths_iff      &macro_maths_implies   &none  &none
-            &none   &none               &kp BSLH        &kp MINUS       &kp FSLH            &macro_maths_int    &none  &macro_maths_larrow  &macro_maths_lrarrow  &macro_maths_rarrow    &none  &none
+            &none   &macro_mathbb       &macro_mathbrc  &macro_maths    &macro_maths_frac   &macro_maths_pow    &none  &none                &none                 &none                  &none  &none
+            &none   &none               &macro_mathbb   &kp PLUS        &kp STAR            &macro_maths_under  &none  &none                &macro_maths_iff      &macro_maths_implies   &none  &none
+            &macro_maths_bigskip &none  &kp BSLH        &kp MINUS       &kp FSLH            &macro_maths_int    &none  &macro_maths_larrow  &macro_maths_lrarrow  &macro_maths_rarrow    &none  &none
             &none   &none               &kp UNDER       &kp EQUAL       &none               &macro_vscode_build &none  &none                &none                 &none                  &none  &none
             &none   &none               &none           &none           &none               &none               &none  &none                &none                 &none                  &none  &none
             &none   &none               &none           &none           &none               &none               &none  &none                &none                 &none                  &none  &none
