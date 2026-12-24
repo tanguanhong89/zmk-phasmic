@@ -16,6 +16,7 @@
 #define FUNCNO 5
 #define MATHS 6
 #define THUMB1 7
+#define NOHOMEROW 8
 
 / {
 
@@ -328,12 +329,12 @@
     default_layer {
         display-name = "default";
         bindings = <
-            &kp ESC     &kp N1      &kp N2      &kp N3        &kp N4    &kp N5      &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp EQUAL
-            &kp TAB     &kp Q       &kp W       &kp E         &kp R     &kp T       &kp Y     &kp U     &kp I     &kp O     &kp P     &kp BSLH
-            &kp RET     &kp A       &kp S       &lt THUMB1 D  &kp F     &kp G       &kp H     &kp J     &kp K     &kp L     &kp SEMI  &kp SQT
-            &kp LSHFT   &kp Z       &kp X       &kp C         &kp V     &lt UTIL2 B &kp N     &kp M     &kp COMMA &kp DOT   &kp FSLH  &kp RSHFT
-            &kp GRAVE   &mo UTIL2   &kp BSPC    &kp SPACE     &mo SWAP  &mo MATHS   &kp GRAVE &kp LALT  &kp BSPC  &kp SPACE &mo SWAP  &mo MATHS
-            &mo BLE     &mo FUNCNO  &kp LALT    &kp LCTRL     &kp LGUI  &mo UTIL    &mo BLE   &mo UTIL2 &kp LCTRL &kp LGUI  &mo UTIL  &mo UTIL2
+            &kp ESC     &kp N1          &kp N2      &kp N3          &kp N4    &kp N5      &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp EQUAL
+            &kp TAB     &kp Q           &kp W       &kp E           &kp R     &kp T       &kp Y     &kp U     &kp I     &kp O     &kp P     &kp BSLH
+            &kp RET     &kp A           &kp S       &lt THUMB1 D    &kp F     &kp G       &kp H     &kp J     &kp K     &kp L     &kp SEMI  &kp SQT
+            &kp LSHFT   &kp Z           &kp X       &kp C           &kp V     &lt UTIL2 B &kp N     &kp M     &kp COMMA &kp DOT   &kp FSLH  &kp RSHFT
+            &to 8       &mo UTIL2       &kp BSPC    &kp SPACE       &mo SWAP  &mo MATHS   &kp GRAVE &kp LALT  &kp BSPC  &kp SPACE &mo SWAP  &mo MATHS
+            &mo BLE     &mo FUNCNO      &kp LALT    &kp LCTRL       &kp LGUI  &mo UTIL    &mo BLE   &mo UTIL2 &kp LCTRL &kp LGUI  &mo UTIL  &mo UTIL2
         >;
     };
 
@@ -420,5 +421,19 @@
             &kp MINUS   &macro_par  &none   &kp LG(MINUS)       &kp LCTRL       &none               &none   &none   &none   &none   &none   &none
         >;
     };
+
+
+    no_homerow {
+        display-name = "NOHOMEROW";
+        bindings = <
+            &kp ESC     &kp N1          &kp N2      &kp N3      &kp N4    &kp N5    &kp N6    &kp N7    &kp N8    &kp N9    &kp N0    &kp EQUAL
+            &kp TAB     &kp Q           &kp W       &kp E       &kp R     &kp T     &kp Y     &kp U     &kp I     &kp O     &kp P     &kp BSLH
+            &kp RET     &kp A           &kp S       &kp D       &kp F     &kp G     &kp H     &kp J     &kp K     &kp L     &kp SEMI  &kp SQT
+            &kp LSHFT   &kp Z           &kp X       &kp C       &kp V     &kp B     &kp N     &kp M     &kp COMMA &kp DOT   &kp FSLH  &kp RSHFT
+            &to 0       &mo UTIL2       &kp BSPC    &kp SPACE   &mo SWAP  &mo MATHS &kp GRAVE &kp LALT  &kp BSPC  &kp SPACE &mo SWAP  &mo MATHS
+            &mo BLE     &mo FUNCNO      &kp LALT    &kp LCTRL   &kp LGUI  &mo UTIL  &mo BLE   &mo UTIL2 &kp LCTRL &kp LGUI  &mo UTIL  &mo UTIL2
+        >;
+    };
+
     };
 };
